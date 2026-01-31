@@ -1,0 +1,2574 @@
+{
+  "info": {
+    "_postman_id": "01e25931-fe51-463d-8ba1-5cd4777c5b87",
+    "name": "HW_Lesson_16",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18547978",
+    "_collection_link": "https://go.postman.co/collection/18547978-01e25931-fe51-463d-8ba1-5cd4777c5b87?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Validate_Registration_Form",
+      "item": [
+        {
+          "name": "First_Name",
+          "item": [
+            {
+              "name": "Create user with empty first_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Check message when first name is empty\", function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('\\\"name\\\" is not allowed to be empty')",
+                      "})",
+                      "",
+                      "pm.test(\"Check status code 400\", function () {",
+                      "    pm.response.to.have.status(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "BaffEx",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url_1}}/auth/signup",
+                  "host": [
+                    "{{url_1}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with wrong language of first_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Check message with wrong language in the first name\", function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Name is invalid')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.response.to.have.status(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Антон",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "BaffEx1",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url_1}}/auth/signup",
+                  "host": [
+                    "{{url_1}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with 1 symbol in first_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check message when first name has 1 symbol', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Name has to be from 2 to 20 characters long')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "A",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "BaffEx1",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url_1}}/auth/signup",
+                  "host": [
+                    "{{url_1}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with 21 symbol in first_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check message when first name has 1 symbol', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Name has to be from 2 to 20 characters long')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "AaaaaaaaaaaaaaaaaaaaB",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "BaffEx1",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url_1}}/auth/signup",
+                  "host": [
+                    "{{url_1}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Last_Name",
+          "item": [
+            {
+              "name": "Create user with empty last_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check message when last name is empty', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('\\\"lastName\\\" is not allowed to be empty')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url_1}}/auth/signup",
+                  "host": [
+                    "{{url_1}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with wrong language of last_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Check message with wrong language in the last name\", function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Last Name is invalid')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.response.to.have.status(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Бафф",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with 1 symbol in last_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check message when last name has 1 symbol', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Last Name has to be from 2 to 20 characters long')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "B",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with 21 symbol in last_name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check message when last name has 1 symbol', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Last Name has to be from 2 to 20 characters long')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "AaaaaaaaaaaaaaaaaaaaB",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Email",
+          "item": [
+            {
+              "name": "Create user with empty email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check message when email is empty', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('\\\"email\\\" is not allowed to be empty')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with correct email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check that user is created with correct email', function () {",
+                      "    pm.expect(pm.response.json().status).to.equal('ok')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 201', function () {",
+                      "    pm.expect(pm.response.code).to.equal(201)",
+                      "})",
+                      "",
+                      "const randomEmailVal = pm.request.body.urlencoded.get('email')",
+                      "pm.environment.set(\"randomEmailVal\", randomEmailVal);",
+                      "",
+                      "pm.test('Check that userId is a number', function () {",
+                      "    pm.expect(pm.response.json().data.userId).to.be.a('number')",
+                      "})",
+                      "",
+                      "var jsonResponse = pm.response.json();",
+                      "var schema = {",
+                      "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+                      "  \"title\": \"Generated schema for Root\",",
+                      "  \"type\": \"object\",",
+                      "  \"properties\": {",
+                      "    \"status\": {",
+                      "      \"type\": \"string\"",
+                      "    },",
+                      "    \"data\": {",
+                      "      \"type\": \"object\",",
+                      "      \"properties\": {",
+                      "        \"userId\": {",
+                      "          \"type\": \"number\"",
+                      "        },",
+                      "        \"photoFilename\": {",
+                      "          \"type\": \"string\"",
+                      "        },",
+                      "        \"distanceUnits\": {",
+                      "          \"type\": \"string\"",
+                      "        },",
+                      "        \"currency\": {",
+                      "          \"type\": \"string\"",
+                      "        }",
+                      "      },",
+                      "      \"required\": [",
+                      "        \"userId\",",
+                      "        \"photoFilename\",",
+                      "        \"distanceUnits\",",
+                      "        \"currency\"",
+                      "      ]",
+                      "    }",
+                      "  },",
+                      "  \"required\": [",
+                      "    \"status\",",
+                      "    \"data\"",
+                      "  ]",
+                      "}",
+                      "",
+                      "pm.test('Check that response body matches schema', function () {",
+                      "    pm.expect(pm.response.to.have.jsonSchema(schema));",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with already existed email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with already existed email', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('User already exists')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "{{randomEmailVal}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Password",
+          "item": [
+            {
+              "name": "Create user with empty password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with empty password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('\\\"password\\\" is not allowed to be empty')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with 7 symbol of password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with 7 symbol of password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty1",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with 16 symbol of password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with 16 symbol of password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty1234567890",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with only letters",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with only letters in password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwertyuiop",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwertyuiop",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with only numbers",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with only numbers in password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with only small letters and numbers",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with only small letters and numbers in password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "qwerty12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with only capital letters and numbers",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with only capital letters and numbers in password', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "QWERTY12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "QWERTY12345",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Re-enter password",
+          "item": [
+            {
+              "name": "Create user with empty repeatPassword",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with empty repeatPassword', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('\\\"repeatPassword\\\" is not allowed to be empty')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user with not the same value in repeatPassword",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Check the message with different values in password and repeatPassword field', function () {",
+                      "    pm.expect(pm.response.json().message).to.equal('Passwords do not match')",
+                      "})",
+                      "",
+                      "pm.test('Check status code 400', function () {",
+                      "    pm.expect(pm.response.code).to.equal(400)",
+                      "})"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "Antony",
+                      "type": "text",
+                      "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Baff",
+                      "type": "text",
+                      "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                    },
+                    {
+                      "key": "email",
+                      "value": "${{$randomEmail}}",
+                      "type": "text",
+                      "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                    },
+                    {
+                      "key": "password",
+                      "value": "Qwerty12345",
+                      "type": "text",
+                      "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                    },
+                    {
+                      "key": "repeatPassword",
+                      "value": "Qwerty12346",
+                      "type": "text",
+                      "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://qauto.forstudy.space/api/auth/signup",
+                  "protocol": "https",
+                  "host": [
+                    "qauto",
+                    "forstudy",
+                    "space"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "e2e testing",
+      "item": [
+        {
+          "name": "Create user with correct data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const email = pm.request.body.urlencoded.get(\"email\");",
+                  "pm.environment.set(\"email\", email);",
+                  "",
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})",
+                  "",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Antony",
+                  "type": "text",
+                  "uuid": "718228af-f31d-4182-aaf0-d3ad9b6474a2"
+                },
+                {
+                  "key": "lastName",
+                  "value": "Baff",
+                  "type": "text",
+                  "uuid": "4a26fe19-f9b3-4629-a208-437e77002021"
+                },
+                {
+                  "key": "email",
+                  "value": "${{$randomEmail}}",
+                  "type": "text",
+                  "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                },
+                {
+                  "key": "password",
+                  "value": "Qwerty12345",
+                  "type": "text",
+                  "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                },
+                {
+                  "key": "repeatPassword",
+                  "value": "Qwerty12345",
+                  "type": "text",
+                  "uuid": "2c185d8f-96a0-41ba-af95-bc15e425be05"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/auth/signup",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LogIn with correct data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "888c638c-f137-48be-9590-997ae73fcec2"
+                },
+                {
+                  "key": "password",
+                  "value": "Qwerty12345",
+                  "type": "text",
+                  "uuid": "39304276-97a5-4d2b-b471-3fed58fe244e"
+                },
+                {
+                  "key": "remember",
+                  "value": "false",
+                  "type": "text",
+                  "uuid": "d8e92669-4e9a-4692-9f0b-5440964c989d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/auth/signin",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Re-set password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "0ec52e38-e804-4c90-85fa-b9e1148184e3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/auth/resetPassword?",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "resetPassword"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create new car",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const carId = pm.response.json().data.id;",
+                  "const reportedAt = pm.response.json().data.updatedMileageAt;",
+                  "",
+                  "pm.collectionVariables.set(\"carId\", carId);",
+                  "pm.collectionVariables.set(\"reportedAt\", reportedAt);",
+                  "",
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})",
+                  "",
+                  "pm.test('Check that logo is present', function() {",
+                  "    pm.expect(pm.response.json().data.logo).to.match(/^(audi|bmw|ford|porche|fiat)\\.png$/);",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carBrandId\": {{Brand_AudiId}},\n  \"carModelId\": {{Model_AudiTTId}},\n  \"mileage\": 11\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/cars",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "cars"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add expenses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const expenseId = pm.response.json().data.id;",
+                  "pm.collectionVariables.set(\"expenseId\", expenseId);",
+                  "",
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "let todayDate = new Date();",
+                  "pm.collectionVariables.set(\"todayDate\", todayDate);",
+                  "",
+                  "console.log(todayDate);",
+                  "",
+                  "let mileage = pm.variables.get(\"mileage\") || 16;",
+                  "pm.collectionVariables.set(\"mileage\", mileage + 1);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "s%3AVVVOcWlbX5zQo5b4iFpsplbicLjBF0m8.2UZfEvyp3ITM%2BSowU8G%2BSU6FPDjQPqA4RGR%2BLJ%2BIWX8",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\"carId\": {{carId}},\n  //\"reportedAt\": \"2026-01-05\",\n  \"reportedAt\": \"{{todayDate}}\",\n  \"mileage\": {{mileage}},\n  \"liters\": 11,\n  \"totalCost\": 11,\n  \"forceMileage\": false\n}"
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/expenses",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit expenses by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "let todayDate = new Date();",
+                  "pm.collectionVariables.set(\"todayDate\", todayDate);",
+                  "",
+                  "let mileage = pm.collectionVariables.get(\"mileage\");",
+                  "pm.collectionVariables.set(\"mileage\", mileage +1);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "content-type": true,
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "s%3AVVVOcWlbX5zQo5b4iFpsplbicLjBF0m8.2UZfEvyp3ITM%2BSowU8G%2BSU6FPDjQPqA4RGR%2BLJ%2BIWX8",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carId\": {{carId}},\n  \"reportedAt\": \"{{todayDate}}\",\n  \"mileage\": {{mileage}},\n  \"liters\": 11,\n  \"totalCost\": 11,\n  \"forceMileage\": false\n}"
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/expenses/{{expenseId}}",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete expenses by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "content-type": true,
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "sid=s%3ADXlFpytzxtwKA4x0dZ2NdcIIMwjldDHV.Ti6iR8Li0cNB2DMrA4ajOIsU%2BdUcJhjTFSTVx2zb3Ik",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/expenses/{{expenseId}}",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all instructions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true,
+            "disabledSystemHeaders": {
+              "content-type": true,
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "s%3AVVVOcWlbX5zQo5b4iFpsplbicLjBF0m8.2UZfEvyp3ITM%2BSowU8G%2BSU6FPDjQPqA4RGR%2BLJ%2BIWX8",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carBrandId\": \"{{Brand_AudiId}}\",\n  \"carModelId\": \"{{Model_AudiR8Id}}\",\n  \"page\": \"1\"\n}"
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/instructions",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit user profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "content-type": true,
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "s%3AVVVOcWlbX5zQo5b4iFpsplbicLjBF0m8.2UZfEvyp3ITM%2BSowU8G%2BSU6FPDjQPqA4RGR%2BLJ%2BIWX8",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photo\": \"user-1621352948859.jpg\",\n  \"name\": \"Alex\",\n  \"lastName\": \"Baker\",\n  \"dateBirth\": \"{{$randomDatePast}}\",\n  \"country\": \"USA\"\n}"
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/users/profile",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete user account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.equal('ok');",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {
+              "content-type": true,
+              "accept": true
+            }
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "s%3AVVVOcWlbX5zQo5b4iFpsplbicLjBF0m8.2UZfEvyp3ITM%2BSowU8G%2BSU6FPDjQPqA4RGR%2BLJ%2BIWX8",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://qauto.forstudy.space/api/users",
+              "protocol": "https",
+              "host": [
+                "qauto",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "carId",
+      "value": ""
+    },
+    {
+      "key": "expenseId",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "mileage",
+      "value": ""
+    },
+    {
+      "key": "todayDate",
+      "value": ""
+    }
+  ]
+}
